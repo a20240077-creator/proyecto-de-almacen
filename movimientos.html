@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movimientos | Control de Almacen</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body onload="bootPage('movimientos')">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-panel">
+          <div class="brand-mark">CA</div>
+          <div>
+            <p class="eyebrow">Sistema web</p>
+            <h2>Control de Almacen</h2>
+          </div>
+        </div>
+
+        <div class="user-panel">
+          <span>Usuario activo</span>
+          <strong id="currentUser">Administrador</strong>
+        </div>
+
+        <nav class="nav-menu">
+          <a href="dashboard.html">Dashboard</a>
+          <a href="productos.html">Productos</a>
+          <a class="active" href="movimientos.html">Movimientos</a>
+          <a href="reportes.html">Reportes</a>
+        </nav>
+      </div>
+
+      <button class="btn btn-secondary btn-full" type="button" onclick="logout()">Cerrar sesion</button>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Trazabilidad</p>
+          <h1>Movimientos</h1>
+          <p class="subtitle">Registro de entradas y salidas con actualizacion automatica del stock.</p>
+        </div>
+        <div class="date-chip" id="currentDate"></div>
+      </header>
+
+      <section class="grid-two">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Registrar movimiento</h2>
+            <span>Entrada o salida</span>
+          </div>
+
+          <form id="movementForm" class="stack-form">
+            <div class="grid-form">
+              <label class="field">
+                <span>Producto</span>
+                <select id="movementProduct" required></select>
+              </label>
+
+              <label class="field">
+                <span>Tipo</span>
+                <select id="movementType" required>
+                  <option value="Entrada">Entrada</option>
+                  <option value="Salida">Salida</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Cantidad</span>
+                <input id="movementQuantity" type="number" min="1" placeholder="1" required />
+              </label>
+
+              <label class="field">
+                <span>Usuario responsable</span>
+                <input id="movementUser" type="text" placeholder="Administrador" required />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Observaciones</span>
+              <input id="movementNote" type="text" placeholder="Entrada de mercancia o ajuste" />
+            </label>
+
+            <button class="btn btn-primary" type="submit">Guardar movimiento</button>
+            <p id="movementMessage" class="status-text"></p>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Filtro rapido</h2>
+            <span>Consulta por tipo</span>
+          </div>
+
+          <label class="field">
+            <span>Tipo de movimiento</span>
+            <select id="movementFilter">
+              <option value="Todos">Todos</option>
+              <option value="Entrada">Entrada</option>
+              <option value="Salida">Salida</option>
+            </select>
+          </label>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Historial de movimientos</h2>
+          <span>Trazabilidad operativa</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Tipo</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Usuario</th>
+                <th>Nota</th>
+              </tr>
+            </thead>
+            <tbody id="movementsTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

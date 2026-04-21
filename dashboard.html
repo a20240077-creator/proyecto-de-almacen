@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Control de Almacen</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body onload="bootPage('dashboard')">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-panel">
+          <div class="brand-mark">CA</div>
+          <div>
+            <p class="eyebrow">Sistema web</p>
+            <h2>Control de Almacen</h2>
+          </div>
+        </div>
+
+        <div class="user-panel">
+          <span>Usuario activo</span>
+          <strong id="currentUser">Administrador</strong>
+        </div>
+
+        <nav class="nav-menu">
+          <a class="active" href="dashboard.html">Dashboard</a>
+          <a href="productos.html">Productos</a>
+          <a href="movimientos.html">Movimientos</a>
+          <a href="reportes.html">Reportes</a>
+        </nav>
+      </div>
+
+      <button class="btn btn-secondary btn-full" type="button" onclick="logout()">Cerrar sesion</button>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Panel general</p>
+          <h1>Dashboard</h1>
+          <p class="subtitle">Resumen ejecutivo del inventario y de los movimientos mas recientes.</p>
+        </div>
+        <div class="date-chip" id="currentDate"></div>
+      </header>
+
+      <section id="statsGrid" class="stats-grid"></section>
+
+      <section class="grid-two">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Movimientos recientes</h2>
+            <span>Ultimos registros</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Tipo</th>
+                  <th>Producto</th>
+                  <th>Cantidad</th>
+                  <th>Usuario</th>
+                </tr>
+              </thead>
+              <tbody id="recentMovements"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Alertas de stock bajo</h2>
+            <span>Productos a revisar</span>
+          </div>
+          <ul id="lowStockList" class="alert-list"></ul>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

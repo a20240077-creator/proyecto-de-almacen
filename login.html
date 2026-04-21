@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Almacen | Inicio de sesion</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-copy">
+      <p class="eyebrow">Proyecto web academico</p>
+      <h1>Sistema Web de Control de Almacen</h1>
+      <p class="lead">
+        Gestiona productos, movimientos, alertas y reportes desde una sola interfaz.
+        El sistema funciona en navegador y guarda la informacion del prototipo en
+        <code>localStorage</code>.
+      </p>
+      
+    </section>
+
+    <section class="auth-card">
+      <div class="card-head">
+        <p class="eyebrow">Acceso</p>
+        <h2>Inicio de sesion</h2>
+        <p>Ingresa con la cuenta demo para revisar el proyecto.</p>
+      </div>
+
+      <form id="loginForm" class="stack-form" autocomplete="off">
+        <label class="field">
+          <span>Usuario</span>
+          <input id="username" type="text" placeholder="admin" required />
+        </label>
+
+        <label class="field">
+          <span>Contrasena</span>
+          <input id="password" type="password" placeholder="admin123" required />
+        </label>
+
+        <label class="check-row" for="rememberMe">
+          <input id="rememberMe" type="checkbox" />
+          <span>Recordar usuario</span>
+        </label>
+
+        <button class="btn btn-primary" type="submit">Entrar al sistema</button>
+        <p class="helper-text">Accesos demo: <strong>admin / admin123</strong> y <strong>almacenista / almacen123</strong></p>
+        <p id="loginMessage" class="status-text"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
